@@ -3,18 +3,18 @@ import type { Project } from "@/types";
 export const projects: Project[] = [
   {
     title: "RetroGarage",
-    desc: "E-commerce de moda vintage con autenticación OAuth, carrito persistente y panel de administración completo.",
-    tech: ["Next.js", "TypeScript", "NestJS", "Tailwind", "PostgreSQL"],
-    emoji: "🛍️",
+    desc: "Plataforma de e-commerce temática para la compra y venta de tecnología retro y artículos coleccionables. Incluye sistema de autenticación, chat en tiempo real, pasarela de pagos, panel de vendedor y panel de administración",
+    tech: ["Next.js", "TypeScript", "Tailwind", "NestJS", "PostgreSQL"],
+    emoji: "",
     color: "from-violet-900/40 to-transparent",
     size: "featured",
-    problem: "Los usuarios querían una plataforma de ropa vintage con experiencia moderna, autenticación segura y gestión de inventario en tiempo real.",
-    solution: "Diseñé un e-commerce full-stack con Next.js App Router, autenticación con Google OAuth via NextAuth, y un backend robusto en NestJS con TypeORM y PostgreSQL.",
+    problem: " El mercado de comercio electrónico C2C de artículos vintage, retro y antigüedades está fragmentado entre ventas de garaje presenciales y plataformas generalistas.En esos espacios suele ser difícil encontrar piezas específicas, evaluar su autenticidad y generar confianza entre compradores y vendedores, lo que limita la comercialización efectiva de este tipo de productos.",
+    solution: "DigitalizaR el concepto de “venta de garaje” para que cualquier adulto pueda publicar, vender o subastar artículos antiguos que ya no utiliza, evitando su almacenamiento prolongadoA la vez, los compradores pueden buscar y adquirir productos en un entorno digital especializado, sin necesidad de desplazarse físicamente ni cambiar de ciudad, optimizando tiempo y costos.",
     decisions: [
       "Usé id_token en lugar de access_token para verificación OAuth más segura",
       "localStorage solo para el carrito del cliente, nunca para tokens sensibles",
       "Screaming Architecture para escalar el proyecto a múltiples módulos independientes",
-      "Middleware de Next.js para protección de rutas sin componentes wrapper innecesarios",
+      "Middleware de Next.js para protección de rutas sin componentes wrapper innecesarios"
     ],
     link: "#",
   },
@@ -28,11 +28,13 @@ export const projects: Project[] = [
     problem: "Pequeños negocios necesitaban una solución POS ligera, sin fricción y rápida de aprender.",
     solution: "SPA con sidebar colapsable, flujo de checkout optimizado y arquitectura de componentes modular.",
     decisions: [
-      "LayoutWrapper pattern para renderizado condicional de navbar/sidebar",
-      "TillLogic y TillMenuLogic separados por responsabilidad única",
-      "State management local sin Redux para mantenerlo simple",
+      "Sistema de autenticación con Google (OAuth) para registro e inicio de sesión seguro.",
+      "Chat one-to-one en tiempo real entre usuarios, facilitando la negociación directa dentro de la plataforma.",
+      "Canal de comunicación entre administrador y usuarios, permitiendo soporte y gestión interna.",
+      "Desarrollo de páginas estáticas informativas (acerca de, contacto, términos, etc.) manteniendo coherencia visual y estructural.",
+      "Organización del frontend bajo principios de separación de responsabilidades y reutilización de componentes.",
     ],
-    link: "#",
+    link: "https://retrogaragepf.vercel.app/",
   },
   {
     title: "Hospital Manager",

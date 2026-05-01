@@ -1,44 +1,13 @@
 "use client";
-import { useState } from "react";
+
+import { useMemo, useState } from "react";
 import { projects } from "@/data/proyects";
+import { defaultProjectMeta, projectMetaMap } from "@/data/projectMeta";
 import { CaseStudyModal } from "@/components/ui/CaseStudyModal";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import type { Project } from "@/types";
-import Carousel from "../Carousel";
 
-const PER_PAGE = 4;
-
-interface ProjectMeta {
-  accent: string;
-  url: string;
-  screenshot?: string;
-  fallbackBg: string;
-}
-
-const metaMap: Record<string, ProjectMeta> = {
-  "RetroGarage": {
-    accent: "#fff200",
-    url: "retrogarage.vercel.app",
-    screenshot: "/images/etrogarage.webp",
-    fallbackBg: "#2a1f0a",
-  },
-  "Punto POS": {
-    accent: "#f43f5e",
-    url: "puntopos.vercel.app",
-    screenshot: "/images/eliving.webp",
-    fallbackBg: "#1f0a10",
-  },
-  "Hospital Manager": {
-    accent: "#22d3ee",
-    url: "hospitalmanager.app",
-    fallbackBg: "#061820",
-  },
-  "Classroom Platform": {
-    accent: "#f59e0b",
-    url: "classroom.vercel.app",
-    fallbackBg: "#1f1500",
-  },
-};
+const PER_PAGE = 3;
 
 const ProjectCard = ({
   project,
@@ -47,97 +16,69 @@ const ProjectCard = ({
   project: Project;
   onClick: () => void;
 }) => {
-  const meta = metaMap[project.title] ?? {
-    accent: "#a78bfa",
-    url: "proyecto.vercel.app",
-    fallbackBg: "#1a0f3d",
-  };
+  const meta = projectMetaMap[project.title] ?? defaultProjectMeta;
 
   return (
-    <div
+    <article
       onClick={onClick}
-      className="group cursor-pointer"
-      style={{ perspective: "1200px" }}
+      className="group relative h-full cursor-pointer overflow-hidden rounded-2xl border border-[#2a2d45] bg-[#0f1324] transition-all duration-500 hover:-translate-y-1"
+      style={{ boxShadow: `0 18px 45px -30px ${meta.accent}35` }}
     >
       <div
-        className="
-          relative rounded-2xl p-[1px] transition-all duration-500
-          group-hover:[transform:rotateY(-3deg)_rotateX(2deg)] group-hover:shadow-2xl
-          from-white/[0.06] to-white/[0.02]
-        "
-        style={{
-          transformStyle: "preserve-3d",
-          boxShadow: `0 4px 20px -5px ${meta.accent}15, 0 0 0 1px ${meta.accent}10`,
-        }}
-      >
-        <div className="relative rounded-2xl bg-[#0c0c18] overflow-hidden">
-          <div className="relative h-48 overflow-hidden">
-            {meta.screenshot ? (
-              <img
-                src={meta.screenshot}
-                alt={project.title}
-                className="w-full h-full object-cover transition-all duration-700 group-hover:scale-05"
-                style={{
-                  filter: "grayscale(1) brightness(0.7) contrast(1.2)",
-                  opacity: 0.85,
-                }}
-              />
-            ) : (
-              <div
-                className="w-full h-full flex items-center justify-center text-5xl transition-all duration-700 grayscale group-hover:grayscale-0"
-                style={{ background: meta.fallbackBg }}
-              >
-                {project.emoji}
-              </div>
-            )}
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{ background: `radial-gradient(120% 80% at 50% 0%, ${meta.accent}22 0%, transparent 60%)` }}
+      />
 
-            {/* Overlay desaparece en hover para mostrar el color real */}
-            <div
-              className="absolute inset-0 opacity-20 transition-opacity duration-500 group-hover:opacity-0"
-              style={{ backgroundColor: meta.accent }}
-            />
+      <div className="relative h-52 overflow-hidden">
+        {meta.screenshot ? (
+          <img
+            src={meta.screenshot}
+            alt={project.title}
+            className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+            loading="lazy"
+          />
+        ) : (
+          <div
+            className="flex h-full w-full items-center justify-center text-6xl"
+            style={{ background: meta.fallbackBg }}
+          >
+            {project.emoji}
           </div>
+        )}
 
-          <div className="p-5 space-y-3">
-            <div className="w-8 h-px" style={{ backgroundColor: meta.accent }} />
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0b0f1d]/85 to-transparent" />
+      </div>
 
-            <div className="flex flex-wrap gap-2">
-              {project.tech.slice(0, 3).map((t) => (
-                <span
-                  key={t}
-                  className="text-[10px] font-mono tracking-widest uppercase opacity-50 transition-opacity group-hover:opacity-80"
-                  style={{ color: meta.accent }}
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-
-            <h3 className="text-xl font-bold tracking-tight text-white/90 group-hover:text-white transition-colors duration-300">
-              {project.title}
-            </h3>
-
-            <p className="text-xs leading-relaxed text-white/40 group-hover:text-white/60 transition-colors line-clamp-2">
-              {project.desc}
-            </p>
-
-            <div className="flex items-center justify-between pt-2">
-              <span
-                className="text-[10px] font-mono tracking-[0.2em] uppercase opacity-0 group-hover:opacity-40 transition-all duration-300"
-                style={{ color: meta.accent }}
-              >
-                Explorar
-              </span>
-              <div className="w-6 h-6 rounded-full border border-white/10 flex items-center justify-center text-white/30 group-hover:text-white group-hover:border-white/30 transition-all duration-300 group-hover:scale-110">
-                →
-              </div>
-            </div>
-          </div>
+      <div className="relative z-10 p-5">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h3 className="text-[1.1rem] font-semibold tracking-tight text-[var(--text)]">{project.title}</h3>
+          <span
+            className="rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase"
+            style={{ borderColor: `${meta.accent}99`, color: meta.accent }}
+          >
+            Proyecto
+          </span>
         </div>
 
-        <div className="absolute inset-0 rounded-2xl pointer-events-none bg-gradient-to-t from-transparent via-white/[0.02] to-white/[0.04]" />
+        <p className="line-clamp-2 text-sm leading-relaxed text-[var(--text2)]">{project.desc}</p>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          {project.tech.slice(0, 3).map((t) => (
+            <span
+              key={t}
+              className="rounded-md border border-[#323759] bg-[#171b31] px-2 py-1 font-mono text-[10px] tracking-[0.11em] text-[#c2caeb] uppercase"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-4 flex items-center justify-between border-t border-[#2a2d45] pt-3.5">
+          <span className="font-mono text-[11px] tracking-[0.15em] text-[#8a92b8] uppercase">Abrir caso</span>
+          <span className="text-lg text-[#dce2ff] transition-transform duration-300 group-hover:translate-x-1">→</span>
+        </div>
       </div>
-    </div>
+    </article>
   );
 };
 
@@ -147,76 +88,101 @@ export const Projects = () => {
   const ref = useScrollReveal();
 
   const totalPages = Math.ceil(projects.length / PER_PAGE);
-  const paginated = projects.slice(page * PER_PAGE, (page + 1) * PER_PAGE);
+
+  const pages = useMemo(() => {
+    return Array.from({ length: totalPages }, (_, i) =>
+      projects.slice(i * PER_PAGE, i * PER_PAGE + PER_PAGE),
+    );
+  }, [totalPages]);
+
+  const progress = useMemo(() => {
+    if (totalPages <= 1) return 100;
+    return ((page + 1) / totalPages) * 100;
+  }, [page, totalPages]);
+
+  const goPrev = () => {
+    setPage((prev) => (prev - 1 + totalPages) % totalPages);
+  };
+
+  const goNext = () => {
+    setPage((prev) => (prev + 1) % totalPages);
+  };
 
   return (
     <>
-      <section id="projects" className="px-12 py-20" style={{ background: "var(--bg)" }}>
-        <div className="max-w-7xl mx-auto" ref={ref}>
-
-          {/* Eyebrow */}
-          <div className="reveal flex items-center gap-3 mb-1.5">
-            <span className="w-5 h-px bg-[#0057FF]" />
-            <span className="font-mono text-[10px] text-[#FFED4B] tracking-[.25em] uppercase">
+      <section id="projects" className="px-6 py-20 md:px-12" style={{ background: "var(--bg)" }}>
+        <div className="mx-auto max-w-7xl" ref={ref}>
+          <div className="reveal mb-1.5 flex items-center gap-3">
+            <span className="h-px w-5 bg-[#0057FF]" />
+            <span className="font-mono text-sm tracking-[.25em] text-[#FFED4B] uppercase">
               Trabajo seleccionado
             </span>
           </div>
-    
-          {/* Header + paginación */}
-          <div className="reveal flex justify-between items-end flex-wrap gap-4 mb-6">
+
+          <div className="reveal mb-8 flex flex-wrap items-end justify-between gap-5">
             <h2
               className="font-display leading-none text-[var(--text)]"
               style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)" }}
             >
               Proyectos
             </h2>
-            <div className="flex items-center gap-2">
+
+            <div className="flex items-center gap-3">
               <button
-                onClick={() => setPage((p) => Math.max(0, p - 1))}
-                disabled={page === 0}
-                className="w-7 h-7 rounded-full border border-white/10 text-[#5a5a80] text-sm flex items-center justify-center transition-all duration-200 hover:border-violet-400 hover:text-violet-400 disabled:opacity-20 disabled:cursor-not-allowed"
+                onClick={goPrev}
+                aria-label="Página anterior"
+                className="grid h-9 w-9 place-items-center rounded-full border border-[#3a4168] bg-[#141938] text-[#b8c4ff] transition-all duration-300 hover:border-[#6f7dbe] hover:text-white"
               >
                 ←
               </button>
-              <span className="font-mono text-[10px] tracking-[.15em] text-[#3a3a5c]">
-                {page + 1} / {totalPages}
-              </span>
               <button
-                onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
-                disabled={page === totalPages - 1}
-                className="w-7 h-7 rounded-full border border-white/10 text-[#5a5a80] text-sm flex items-center justify-center transition-all duration-200 hover:border-violet-400 hover:text-violet-400 disabled:opacity-20 disabled:cursor-not-allowed"
+                onClick={goNext}
+                aria-label="Página siguiente"
+                className="grid h-9 w-9 place-items-center rounded-full border border-[#3a4168] bg-[#141938] text-[#b8c4ff] transition-all duration-300 hover:border-[#6f7dbe] hover:text-white"
               >
                 →
               </button>
+              <span className="ml-1 font-mono text-[11px] tracking-[0.18em] text-[#9ca6d8]">
+                {String(page + 1).padStart(2, "0")} / {String(totalPages).padStart(2, "0")}
+              </span>
             </div>
           </div>
 
-          {/* Grid */}
-          <div className="reveal grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {paginated.map((p) => (
-              <ProjectCard
-                key={p.title}
-                project={p}
-                onClick={() => setActiveProject(p)}
-              />
-            ))}
+          <div className="reveal overflow-hidden rounded-2xl">
+            <div
+              className="flex gap-6 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{ transform: `translateX(calc(-${page} * (100% + 1.5rem)))` }}
+            >
+              {pages.map((group, groupIndex) => (
+                <div key={groupIndex} className="grid w-full min-w-[100%] grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {group.map((p) => (
+                    <ProjectCard key={p.title} project={p} onClick={() => setActiveProject(p)} />
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
 
-          {/* Dots */}
-          {totalPages > 1 && (
-            <div className="flex justify-center gap-1.5 mt-5">
+          <div className="reveal mt-6 space-y-3">
+            <div className="h-[3px] w-full overflow-hidden rounded-full bg-[#232949]">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#0057FF] via-[#5e89ff] to-[#FFED4B] transition-all duration-500"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+            <div className="flex justify-center gap-2">
               {Array.from({ length: totalPages }).map((_, i) => (
                 <button
                   key={i}
                   onClick={() => setPage(i)}
-                  className={`w-1.5 h-1.5 rounded-full transition-all duration-200 ${
-                    i === page ? "bg-violet-400 scale-125" : "bg-white/10 hover:bg-white/20"
+                  aria-label={`Ir a la página ${i + 1}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    i === page ? "w-8 bg-[#5e89ff]" : "w-3 bg-[#39416c] hover:bg-[#55619f]"
                   }`}
                 />
               ))}
             </div>
-          )}
-
+          </div>
         </div>
       </section>
 

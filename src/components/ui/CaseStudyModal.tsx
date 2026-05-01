@@ -28,7 +28,7 @@ export const CaseStudyModal = ({ project, onClose }: Props) => {
           className="absolute top-6 right-6 w-8 h-8 rounded-md border border-[var(--border)] text-[var(--text2)] hover:border-rose-500 hover:text-rose-400 transition-all bg-transparent cursor-pointer flex items-center justify-center text-sm"
         >✕</button>
 
-        <div className="font-mono text-[10px] text-emerald-400 tracking-[.15em] uppercase mb-3">Case Study</div>
+        <div className="font-mono text-[10px] text-emerald-400 tracking-[.15em] uppercase mb-3">Caso de estudio.</div>
         <h3 className="font-display text-[3.5rem] leading-none text-[var(--text)] mb-6">{project.title}</h3>
 
         <div className="flex flex-wrap gap-2 mb-10">

@@ -24,6 +24,13 @@ export interface Project {
   link: string;
 }
 
+export interface ProjectMeta {
+  accent: string;
+  url: string;
+  screenshot?: string;
+  fallbackBg: string;
+}
+
 export interface ExperienceItem {
   date: string;
   role: string;
