@@ -39,8 +39,8 @@ export const CaseStudyModal = ({ project, onClose }: Props) => {
 
         <div className="space-y-8">
           {[
-            { label: "El problema",           body: project.problem },
-            { label: "La solución",           body: project.solution },
+            { label: "El problema",  body: project.problem },
+            { label: "La solución",  body: project.solution },
           ].map(({ label, body }) => (
             <div key={label}>
               <h4 className="font-mono text-[.75rem] text-violet-400 tracking-[.15em] uppercase mb-3 pb-3 border-b border-[var(--border)]">{label}</h4>

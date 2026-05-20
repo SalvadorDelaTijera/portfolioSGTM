@@ -13,9 +13,9 @@ export const projectMetaMap: Record<string, ProjectMeta> = {
     screenshot: "/images/etrogarage.webp",
     fallbackBg: "#2a1f0a",
   },
-  "Punto POS": {
+  "Be Livign": {
     accent: "#ff54a4",
-    url: "puntopos.vercel.app",
+    url: "https://beliving.vercel.app/",
     screenshot: "/images/eliving.webp",
     fallbackBg: "#1f0a10",
   },
@@ -25,6 +25,11 @@ export const projectMetaMap: Record<string, ProjectMeta> = {
     fallbackBg: "#061820",
   },
   "Classroom Platform": {
+    accent: "#f59e0b",
+    url: "classroom.vercel.app",
+    fallbackBg: "#1f1500",
+  },
+  "EcoRed": {
     accent: "#f59e0b",
     url: "classroom.vercel.app",
     fallbackBg: "#1f1500",
