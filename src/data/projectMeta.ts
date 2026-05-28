@@ -13,7 +13,7 @@ export const projectMetaMap: Record<string, ProjectMeta> = {
     screenshot: "/images/etrogarage.webp",
     fallbackBg: "#2a1f0a",
   },
-  "Be Livign": {
+  "Be Living": {
     accent: "#ff54a4",
     url: "https://beliving.vercel.app/",
     screenshot: "/images/eliving.webp",

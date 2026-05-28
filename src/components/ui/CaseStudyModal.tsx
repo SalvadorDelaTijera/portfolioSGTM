@@ -59,7 +59,7 @@ export const CaseStudyModal = ({ project, onClose }: Props) => {
         </div>
 
         <div className="mt-10">
-          <a href={project.link} className="inline-flex items-center gap-2 bg-violet-600 hover:bg-violet-500 text-white px-8 py-[.85rem] rounded-lg text-[.82rem] tracking-[.1em] uppercase no-underline transition-all">Ver proyecto →</a>
+          <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-violet-600 hover:bg-violet-500 text-white px-8 py-[.85rem] rounded-lg text-[.82rem] tracking-[.1em] uppercase no-underline transition-all">Ver proyecto →</a>
         </div>
       </div>
     </div>

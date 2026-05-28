@@ -10,7 +10,7 @@ const navLinks = [
 ];
 
 export const Navbar = () => {
-  const { theme, toggle } = useTheme();
+  useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -62,14 +62,6 @@ export const Navbar = () => {
               </a>
             </li>
           ))}
-          <li>
-            <button
-              onClick={toggle}
-              className="text-[11px] tracking-[.08em] border border-[var(--border2)] text-[var(--text2)] px-3 py-2 rounded-md hover:border-[#0057FF]  hover:text-[#0057FF] transition-all bg-transparent cursor-pointer"
-            >
-              {theme === "dark" ? "◑" : "◐"} Tema
-            </button>
-          </li>
         </ul>
       </nav>
     </>

@@ -1,19 +1,12 @@
 "use client";
-import { useState, useEffect } from "react";
+
+import { useEffect } from "react";
 
 export const useTheme = () => {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
-
   useEffect(() => {
-    const saved = localStorage.getItem("portfolio-theme") as "dark" | "light" | null;
-    if (saved) setTheme(saved);
+    document.documentElement.setAttribute("data-theme", "dark");
+    localStorage.setItem("portfolio-theme", "dark");
   }, []);
 
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("portfolio-theme", theme);
-  }, [theme]);
-
-  const toggle = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
-  return { theme, toggle };
+  return { theme: "dark" as const };
 };
