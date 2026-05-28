@@ -17,10 +17,10 @@ export const experience: ExperienceItem[] = [
     tech: ["JavaScript", "React", "Node.js", "PostgreSQL", "Git"],
   },
   {
-    date: "Antes",
+    date: "2007-20223",
     role: "Diseño Gráfico & Editorial",
     company: "Background en diseño",
-    desc: "Experiencia en diseño editorial, Illustrator y Photoshop. Define mi enfoque actual en UI/UX: el código debe verse tan bien como funcionar.",
-    tech: ["Illustrator", "Photoshop", "Diseño Editorial", "UI/UX"],
+    desc: "Experiencia en diseño editorial, Illustrator , Indesign y Photoshop. Define mi enfoque actual en UI/UX: el código debe verse tan bien como funcionar.",
+    tech: ["Illustrator", "Photoshop", "Indesign","Diseño Editorial", "UI/UX"],
   },
 ];

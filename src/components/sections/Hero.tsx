@@ -93,10 +93,10 @@ export const Hero = () => {
 
               <li className="flex items-start gap-2 mt-4 border-t border-[var(--border2)] pt-4 text-lg">
                 <span className="text-[var(--text3)] ">
-                  Creo en aprender haciendo.
+                  Desarrollo experiencias web 
                   <br />
-                  Equivocarme, ajustar y volver
-                  <br />a intentar es mi proceso.
+                  con atención al detalle y solidez técnica. 
+                  <br />De la idea al producto.
                 </span>
               </li>
             </ul>
@@ -151,8 +151,4 @@ export const Hero = () => {
   );
 };
 
-/**
- * <h2 className="font-mono text-3xl text-[#FFED4B] tracking-widest text-righ pb-4">
-                SALVADOR <br />DE LA TIJERA
-              </h2>
- */
+
